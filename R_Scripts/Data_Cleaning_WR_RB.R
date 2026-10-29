@@ -13,7 +13,7 @@ library(gapminder)
 library(dplyr)
 library(readr)
 #Set Working Directory
-setwd("C:/Users/qmast/OneDrive - University of Arizona/Documents/Fall 2026/INFO 698 CAPSTONE/INFO_698_Capstone/Capstone_Code")
+setwd("C:/Users/qmast/OneDrive - University of Arizona/Documents/Fall 2026/INFO 698 CAPSTONE/INFO_698_Capstone/INFO_698_Capstone_NFL_Dashboard/R_Scripts")
 getwd()  #It is set correctly
 
 #Importing Data for WRs
@@ -251,7 +251,7 @@ RBs_Final_CSV <- RBs_Final_CSV %>%
   relocate(player, draft_year, postion, college_name, ht, wt)
 
 
-## write.csv(RBs_Final_CSV, "C:/Users/qmast/OneDrive - University of Arizona/Documents/Fall 2026/INFO 698 CAPSTONE/INFO_698_Capstone/Capstone_Code/Data/Final_Data_By_Year/RBs_Final_CSV.csv", row.names = FALSE)
+##write.csv(RBs_Final_CSV, "C:/Users/qmast/OneDrive - University of Arizona/Documents/Fall 2026/INFO 698 CAPSTONE/INFO_698_Capstone/Capstone_Code/Data/Final_Data_By_Year/RBs_Final_CSV.csv", row.names = FALSE)
 
 
 
