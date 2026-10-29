@@ -1,11 +1,7 @@
----
-  title: "Script for testing Similarty between Prospects"
-author: "Quenten Masters"
-date: "`r Sys.Date()`"
-output:
-pdf_document: default
-html_document: default
----
+# title: "Script for testing Similarty between Prospects"
+# author: "Quenten Masters"
+# date: "`r Sys.Date()`"
+
 
 # Loading Libraries 
 library(tidyverse)
@@ -100,7 +96,7 @@ parse_height_to_inches <- function(ht_vec) {
 
 
 # Helper Function 2: Min-Max Normalization & Euclidean Distance
-calculate_similarity_matrix <- function(input_df, inverted_cols = c('forty_yard_dash', 'twenty_yard-split', 'three-cone', 'ten_yard_split',
+calculate_similarity_matrix <- function(input_df, inverted_cols = c('forty_yard_dash', 'twenty_yard-split', 'three_cone', 'ten_yard_split',
                                                                    'shuttle', 'drop_rate')) {
   # 1. Invert lower-is-better metrics (e.g., 40-yard dash, shuttle times)
   for (col in intersect(colnames(input_df), inverted_cols)) {
@@ -237,5 +233,59 @@ athletic_test <- get_athletic_comps(
 
 cat("\n=== Athletic Comps Results ===\n")
 print(athletic_test)
+
+
+#---------------------
+#Function to generate the Spider Charts in plotly for the Dash Board
+# --------------------
+
+plot_player_radar <- function(target_player, comp_player, df, metrics, metric_labels = NULL) {
+  library(plotly)
+  
+  # Extract target and comp data
+  subset_df <- df %>% 
+    filter(player %in% c(target_player, comp_player)) %>% 
+    distinct(player, .keep_all = TRUE)
+  
+  if (nrow(subset_df) < 2) return(NULL)
+  
+  # Normalize metrics from 0 to 1 across the position for fair visual scaling
+  norm_df <- subset_df %>% 
+    select(player, all_of(metrics)) %>% 
+    mutate(across(-player, ~ {
+      min_val <- min(., na.rm = TRUE)
+      max_val <- max(., na.rm = TRUE)
+      if (is.na(min_val) || min_val == max_val) return(rep(0.5, n()))
+      (. - min_val) / (max_val - min_val)
+    }))
+  
+  # Reshape for plotly polar coordinates
+  target_vals <- norm_df %>% filter(player == target_player) %>% select(-player) %>% as.numeric()
+  comp_vals   <- norm_df %>% filter(player == comp_player) %>% select(-player) %>% as.numeric()
+  
+  categories <- if(!is.null(metric_labels)) metric_labels else metrics
+  
+  # Build Plotly Spider/Radar chart
+  fig <- plot_ly(type = 'scatterpolar', fill = 'toself') %>%
+    add_trace(r = c(target_vals, target_vals[1]), theta = c(categories, categories[1]), name = target_player, marker = list(color = 'blue')) %>%
+    add_trace(r = c(comp_vals, comp_vals[1]), theta = c(categories, categories[1]), name = comp_player, marker = list(color = 'orange')) %>%
+    layout(
+      polar = list(radialaxis = list(visible = TRUE, range = c(0, 1))),
+      showlegend = TRUE,
+      margin = list(t = 20, b = 20)
+    )
+  
+  return(fig)
+}
+
+
+
+
+
+
+
+
+
+
 
 
