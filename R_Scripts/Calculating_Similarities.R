@@ -10,14 +10,17 @@ library(readr)
 
 
 ## Calculating the Historical Comps of Player using both their Statistical Profile and Athletic Profile
-## Loading the CSVs for RunningBacks and Widerecievers
+## Loading the CSVs for RunningBacks and Widerecievers and DTS
 Final_WR_ALL_Years <- read_csv("Data/Cleaned_Data/Final_WR_ALL_Years.csv")
 View(Final_WR_ALL_Years)
 
 RBs_Final_CSV <- read_csv("Data/Cleaned_Data/RBs_Final_CSV.csv")
 View(RBs_Final_CSV)
 
-#Rearrranging the columnc of the WR dataset
+DT_Data <- read_csv("Data/Cleaned_Data/DT_Data.csv")
+View(DT_Data)
+
+#Rearranging the columns of the WR data set
 Final_WR_ALL_Years <- Final_WR_ALL_Years %>% 
   relocate(player, draft0year, position, college_name, ht, wt)
 
@@ -56,12 +59,68 @@ Final_WR_ALL_Years <- Final_WR_ALL_Years %>%
     three_cone = `3_cone`
   )
 
-## Combining the Data frames into one DF with missing values being NA
+## Combining the Data frames into one DF with missing values being NA Adding DT to the final CSV
 
-combined_df <- bind_rows(Final_WR_ALL_Years,RBs_Final_CSV)
+combined_df <- bind_rows(Final_WR_ALL_Years,RBs_Final_CSV, DT_Data)
 view(combined_df)
 
-## write.csv(combined_df, "C:/Users/qmast/OneDrive - University of Arizona/Documents/Fall 2026/INFO 698 CAPSTONE/INFO_698_Capstone/INFO_698_Capstone_NFL_Dashboard/Data/Cleaned_Data/Combined_Data.csv", row.names = FALSE)
+## Cleaning the data frame to replace collegenames with NA values
+
+combined_df <- combined_df %>%
+  # First, drop the completely empty NA rows at the bottom of your CSV
+  filter(!is.na(player)) %>% 
+  mutate(college_name = case_match(
+    player,
+    "DaeSean Hamilton"      ~ "Penn State",
+    "KeeSean Johnson"       ~ "Fresno State",
+    "Olabisi Johnson"       ~ "Colorado State",
+    "Mecole Hardman Jr."    ~ "Georgia",
+    "Terry McLaurin"        ~ "Ohio State",
+    "D.K. Metcalf"          ~ "Mississippi",
+    "Terry Godwin II"       ~ "Georgia",
+    "James Proche II"       ~ "Southern Methodist",
+    "Gabe Davis"            ~ "Central Florida",
+    "KJ Hamler"             ~ "Penn State",
+    "CeeDee Lamb"           ~ "Oklahoma",
+    "Henry Ruggs III"       ~ "Alabama",
+    "Dez Fitzpatrick"       ~ "Louisville",
+    "Terrace Marshall Jr."  ~ "Louisiana State",
+    "Joshua Palmer"         ~ "Tennessee",
+    "Demetric Felton Jr."   ~ "UCLA",
+    "Racey McMath"          ~ "Louisiana State",
+    "Calvin Austin III"     ~ "Memphis",
+    "John Metchie III"      ~ "Alabama",
+    "Michael Woods II"      ~ "Oklahoma",
+    "Tank Dell"             ~ "Houston",
+    "Charlie Jones"         ~ "Purdue",
+    "Luke McCaffrey"        ~ "Rice",
+    "Jalen McMillan"        ~ "Washington",
+    "Ladd McConkey"         ~ "Georgia",
+    "Tetairoa McMillan"     ~ "Arizona",
+    "LaJohntay Wester"      ~ "Colorado",
+    "Luther Burden III"     ~ "Missouri",
+    "KeAndre Lambert-Smith" ~ "Auburn",
+    "Jimmy Horn Jr."        ~ "Colorado",
+    "Dont'e Thornton Jr."   ~ "Tennessee",
+    "Isaac TeSlaa"          ~ "Arkansas",
+    "KC Concepcion"         ~ "Texas A&M",
+    "CJ Williams"           ~ "Stanford",
+    "Chris Brazzell II"     ~ "Tennessee",
+    "CJ Daniels"            ~ "Miami",
+    .default = college_name # Keeps all existing college names intact
+  ))
+
+combined_df %>% filter(is.na(college_name)) %>% select(player, draft_year, college_name)
+
+
+## Cleaning DT pos column
+
+DT_Data <- DT_Data %>% mutate(pos = "DT")
+
+### Re sumbit if anything changes above
+write.csv(combined_df, "C:/Users/qmast/OneDrive - University of Arizona/Documents/Fall 2026/INFO 698 CAPSTONE/INFO_698_Capstone/INFO_698_Capstone_NFL_Dashboard/Data/Cleaned_Data/Combined_Data.csv", row.names = FALSE)
+
+
 
 ## Building a function to find the top five player comps 
 
