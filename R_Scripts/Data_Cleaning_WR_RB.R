@@ -1,11 +1,11 @@
----
+###
 title: "Initial Data Cleaning Capstone Project"
 author: "Quenten Masters"
 date: "`r Sys.Date()`"
 output:
   pdf_document: default
 html_document: default
----
+###
   
 # Loading Libraries
 library(tidyverse)
@@ -255,5 +255,7 @@ RBs_Final_CSV <- RBs_Final_CSV %>%
 
 
 
+###  Cleaning Data For Defensive tackles ###
 
-
+DT_Raw <- read_csv("Data/Raw_Data/DT_Raw.csv")
+View(DT_Raw)

@@ -267,8 +267,8 @@ plot_player_radar <- function(target_player, comp_player, df, metrics, metric_la
   
   # Build Plotly Spider/Radar chart
   fig <- plot_ly(type = 'scatterpolar', fill = 'toself') %>%
-    add_trace(r = c(target_vals, target_vals[1]), theta = c(categories, categories[1]), name = target_player, marker = list(color = 'blue')) %>%
-    add_trace(r = c(comp_vals, comp_vals[1]), theta = c(categories, categories[1]), name = comp_player, marker = list(color = 'orange')) %>%
+    add_trace(r = c(target_vals, target_vals[1]), theta = c(categories, categories[1]), name = target_player, marker = list(color = 'cadetblue1')) %>%
+    add_trace(r = c(comp_vals, comp_vals[1]), theta = c(categories, categories[1]), name = comp_player, marker = list(color = 'lemonchiffon')) %>%
     layout(
       polar = list(radialaxis = list(visible = TRUE, range = c(0, 1))),
       showlegend = TRUE,
