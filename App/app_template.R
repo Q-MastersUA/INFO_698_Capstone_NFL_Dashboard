@@ -704,17 +704,20 @@ server_3 <- function(input, output, session) {
     tryCatch(get_athletic_comps(input$player_input, df_combined, input$pos_input), error = function(e) NULL)
   })
   
+  # Added: selection = list(mode = 'single', selected = 1) to default to #1 comp
   output$stat_table <- renderDT({
     res <- stat_comps_react()
     validate(need(!is.null(res), "No statistical data available."))
-    datatable(res, options = list(pageLength = 5, dom = 't', scrollX = TRUE), selection = 'single', rownames = FALSE) %>%
+    datatable(res, options = list(pageLength = 5, dom = 't', scrollX = TRUE), 
+              selection = list(mode = 'single', selected = 1), rownames = FALSE) %>%
       formatRound(columns = c("stat_similarity"), digits = 1)
   })
   
   output$athletic_table <- renderDT({
     res <- athletic_comps_react()
     validate(need(!is.null(res), "No athletic data available."))
-    datatable(res, options = list(pageLength = 5, dom = 't', scrollX = TRUE), selection = 'single', rownames = FALSE) %>%
+    datatable(res, options = list(pageLength = 5, dom = 't', scrollX = TRUE), 
+              selection = list(mode = 'single', selected = 1), rownames = FALSE) %>%
       formatRound(columns = c("athletic_similarity"), digits = 1)
   })
   
@@ -722,10 +725,14 @@ server_3 <- function(input, output, session) {
     res <- stat_comps_react()
     validate(need(!is.null(res) && nrow(res) > 0, "Select a valid player to display radar chart."))
     
-    top_comp_name <- res$player[1]
+    # Dynamic link: Pulls the player name from the currently selected row
+    selected_row <- input$stat_table_rows_selected
+    if (is.null(selected_row) || selected_row > nrow(res)) selected_row <- 1
+    
+    comp_name <- res$player[selected_row]
     metrics_to_plot <- get_pos_metrics(input$pos_input, df_combined)
     
-    plot_player_radar(target_player = input$player_input, comp_player = top_comp_name, 
+    plot_player_radar(target_player = input$player_input, comp_player = comp_name, 
                       df = df_combined, position_filter = input$pos_input, metrics = metrics_to_plot)
   })
   
@@ -733,21 +740,23 @@ server_3 <- function(input, output, session) {
     res <- athletic_comps_react()
     validate(need(!is.null(res) && nrow(res) > 0, "Select a valid player to display radar chart."))
     
-    top_comp_name <- res$player[1]
+    # Dynamic link: Pulls the player name from the currently selected row
+    selected_row <- input$athletic_table_rows_selected
+    if (is.null(selected_row) || selected_row > nrow(res)) selected_row <- 1
+    
+    comp_name <- res$player[selected_row]
     metrics_to_plot <- c("height_in", "wt", "ras", "forty_yard_dash", "vert", "broad")
     
-    plot_player_radar(target_player = input$player_input, comp_player = top_comp_name, 
+    plot_player_radar(target_player = input$player_input, comp_player = comp_name, 
                       df = df_combined, position_filter = input$pos_input, metrics = metrics_to_plot)
   })
   
   # --- 2. CUSTOM PROSPECT LOGIC ---
   
-  # Switch to the custom tab when the sidebar button is clicked
   observeEvent(input$go_to_custom, {
     updateTabsetPanel(session, "main_tabs", selected = "custom_tab")
   })
   
-  # Dynamically Generate Input Fields for Stats Based on Selected Custom Position
   output$custom_stat_inputs <- renderUI({
     req(input$custom_pos)
     metrics <- get_pos_metrics(input$custom_pos, df_combined) 
@@ -757,7 +766,6 @@ server_3 <- function(input, output, session) {
     })
   })
   
-  # Dynamically Generate Input Fields for Athletics
   output$custom_ath_inputs <- renderUI({
     ath_metrics <- c("height_in", "wt", "ras", "forty_yard_dash", "vert", "broad", "three_cone", "shuttle")
     lapply(ath_metrics, function(m) {
@@ -765,11 +773,9 @@ server_3 <- function(input, output, session) {
     })
   })
   
-  # Handle "Submit" Button: Combine UI Inputs with df_combined Temporarily
   custom_df_react <- eventReactive(input$submit_custom, {
     req(input$custom_name, input$custom_pos)
     
-    # Base framework for the custom player
     new_player <- tibble(
       player = input$custom_name,
       pos = input$custom_pos,
@@ -780,7 +786,6 @@ server_3 <- function(input, output, session) {
     stat_metrics <- get_pos_metrics(input$custom_pos, df_combined)
     ath_metrics <- c("height_in", "wt", "ras", "forty_yard_dash", "vert", "broad", "three_cone", "shuttle")
     
-    # Loop over metrics to extract UI values
     for(m in c(stat_metrics, ath_metrics)) {
       val <- input[[paste0("custom_in_", m)]]
       new_player[[m]] <- ifelse(is.null(val), NA, val) 
@@ -789,18 +794,20 @@ server_3 <- function(input, output, session) {
     bind_rows(df_combined, new_player)
   })
   
-  # Custom Prospect Output Renders
+  # Added: selection = list(mode = 'single', selected = 1) for custom tables
   output$custom_stat_table <- renderDT({
     temp_df <- custom_df_react()
     res <- get_stat_comps(input$custom_name, temp_df, input$custom_pos)
-    datatable(res, options = list(pageLength = 5, dom = 't', scrollX = TRUE), rownames = FALSE) %>%
+    datatable(res, options = list(pageLength = 5, dom = 't', scrollX = TRUE), 
+              selection = list(mode = 'single', selected = 1), rownames = FALSE) %>%
       formatRound(columns = "stat_similarity", digits = 1)
   })
   
   output$custom_ath_table <- renderDT({
     temp_df <- custom_df_react()
     res <- get_athletic_comps(input$custom_name, temp_df, input$custom_pos)
-    datatable(res, options = list(pageLength = 5, dom = 't', scrollX = TRUE), rownames = FALSE) %>%
+    datatable(res, options = list(pageLength = 5, dom = 't', scrollX = TRUE), 
+              selection = list(mode = 'single', selected = 1), rownames = FALSE) %>%
       formatRound(columns = "athletic_similarity", digits = 1)
   })
   
@@ -809,8 +816,14 @@ server_3 <- function(input, output, session) {
     res <- get_stat_comps(input$custom_name, temp_df, input$custom_pos)
     req(nrow(res) > 0)
     
+    # Dynamic link for custom stat table
+    selected_row <- input$custom_stat_table_rows_selected
+    if (is.null(selected_row) || selected_row > nrow(res)) selected_row <- 1
+    
+    comp_name <- res$player[selected_row]
     metrics_to_plot <- get_pos_metrics(input$custom_pos, temp_df)
-    plot_player_radar(target_player = input$custom_name, comp_player = res$player[1], 
+    
+    plot_player_radar(target_player = input$custom_name, comp_player = comp_name, 
                       df = temp_df, position_filter = input$custom_pos, metrics = metrics_to_plot)
   })
   
@@ -819,8 +832,14 @@ server_3 <- function(input, output, session) {
     res <- get_athletic_comps(input$custom_name, temp_df, input$custom_pos)
     req(nrow(res) > 0)
     
+    # Dynamic link for custom athletic table
+    selected_row <- input$custom_ath_table_rows_selected
+    if (is.null(selected_row) || selected_row > nrow(res)) selected_row <- 1
+    
+    comp_name <- res$player[selected_row]
     metrics_to_plot <- c("height_in", "wt", "ras", "forty_yard_dash", "vert", "broad")
-    plot_player_radar(target_player = input$custom_name, comp_player = res$player[1], 
+    
+    plot_player_radar(target_player = input$custom_name, comp_player = comp_name, 
                       df = temp_df, position_filter = input$custom_pos, metrics = metrics_to_plot)
   })
 }
