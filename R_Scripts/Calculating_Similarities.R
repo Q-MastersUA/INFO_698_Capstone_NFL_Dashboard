@@ -116,8 +116,10 @@ combined_df %>% filter(is.na(college_name)) %>% select(player, draft_year, colle
 ## Cleaning DT pos column
 
 DT_Data <- DT_Data %>% mutate(pos = "DT")
+view(DT_Data)
+write.csv(DT_Data, "C:/Users/qmast/OneDrive - University of Arizona/Documents/Fall 2026/INFO 698 CAPSTONE/INFO_698_Capstone/INFO_698_Capstone_NFL_Dashboard/Data/Cleaned_Data/DT_Data.csv", row.names = FALSE)
 
-### Re sumbit if anything changes above
+### Resubmit if anything changes above
 write.csv(combined_df, "C:/Users/qmast/OneDrive - University of Arizona/Documents/Fall 2026/INFO 698 CAPSTONE/INFO_698_Capstone/INFO_698_Capstone_NFL_Dashboard/Data/Cleaned_Data/Combined_Data.csv", row.names = FALSE)
 
 
