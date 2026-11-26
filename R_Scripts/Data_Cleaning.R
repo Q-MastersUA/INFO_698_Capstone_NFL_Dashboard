@@ -333,6 +333,14 @@ DE_Data <- DE_Data %>%
   )
 # write.csv(DE_Data, "C:/Users/qmast/OneDrive - University of Arizona/Documents/Fall 2026/INFO 698 CAPSTONE/INFO_698_Capstone/INFO_698_Capstone_NFL_Dashboard/Data/Cleaned_Data/DE_Data.csv", row.names = FALSE)
 
+#Renaming Columns in QB csv
+QB_Data <- QB_Data %>%
+  rename(
+    three_cone = `3cone`
+  )
+
+# write.csv(QB_Data, "C:/Users/qmast/OneDrive - University of Arizona/Documents/Fall 2026/INFO 698 CAPSTONE/INFO_698_Capstone/INFO_698_Capstone_NFL_Dashboard/Data/Cleaned_Data/QB_Data.csv", row.names = FALSE)
+
 ## Combining the Data frames into one DF with missing values being NA Adding DT to the final CSV
 
 combined_df <- bind_rows(Final_WR_ALL_Years,RBs_Final_CSV, DT_Data, DE_Data, QB_Data)
@@ -386,8 +394,11 @@ combined_df <- combined_df %>%
 
 combined_df %>% filter(is.na(college_name)) %>% select(player, draft_year, college_name)
 
-
-
+combined_df <- combined_df %>%
+  mutate(
+    pos = str_trim(pos), # Removes any accidental leading/trailing spaces
+    pos = if_else(pos %in% c("DE", "DL", "DE, DL"), "DE", pos)
+  )
 
 ### Resubmit if anything changes above
 write.csv(combined_df, "C:/Users/qmast/OneDrive - University of Arizona/Documents/Fall 2026/INFO 698 CAPSTONE/INFO_698_Capstone/INFO_698_Capstone_NFL_Dashboard/Data/Cleaned_Data/Combined_Data.csv", row.names = FALSE)
