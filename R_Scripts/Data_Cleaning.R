@@ -6,7 +6,7 @@ output:
   pdf_document: default
 html_document: default
 ###
-  
+
 # Loading Libraries
 library(tidyverse)
 library(gapminder)
@@ -20,16 +20,16 @@ getwd()  #It is set correctly
 ## 2017 Draft Class
 Draft_2017_Recieving_Summary <- read_csv("INFO_698_CSVs/2017_Draft_Recieving_Summary.csv")
 Columns_2017_WR_Draft <- Draft_2017_Recieving_Summary[,c("player","position","avg_depth_of_target","drop_rate","drops","receptions","yards"
-                                                          ,"yards_after_catch","yards_after_catch_per_reception","yards_per_reception"
-                                                          ,"yprr")]
+                                                         ,"yards_after_catch","yards_after_catch_per_reception","yards_per_reception"
+                                                         ,"yprr")]
 # Taking a Copied List of Drafted Wr and Making a Vector
 #WR_Drafted_2017 <- readClipboard()
 
 #Modifying names to match capitalization
-  #WR_Drafted_2017[2] <- "ArDarius Stewart"
-  #WR_Drafted_2017[11] <- "DeAngelo Yancey"
-  #WR_Drafted_2017[14] <- "Isaiah McKenzie"
-  #WR_Drafted_2017[19] <- "JuJu Smith-Schuster"
+#WR_Drafted_2017[2] <- "ArDarius Stewart"
+#WR_Drafted_2017[11] <- "DeAngelo Yancey"
+#WR_Drafted_2017[14] <- "Isaiah McKenzie"
+#WR_Drafted_2017[19] <- "JuJu Smith-Schuster"
 
 # 2. Save it to your working directory as a CSV
 # write.csv(WR_Drafted_2017, "WR_Drafted_2017.csv", row.names = FALSE)
@@ -46,10 +46,10 @@ Filtered_2017_WR_Draft <- Columns_2017_WR_Draft %>%
 Athletic_Scores_2017_WR <- read_csv("INFO_698_CSVs/NFL_Prospects_Stats_All Postions.csv")
 Athletic_Scores_2017_WR <- Athletic_Scores_2017_WR %>%
   mutate(player = case_match(player,
-                            "Ardarius Stewart"  ~ "ArDarius Stewart",
-                            "Deangelo Yancey"     ~ "DeAngelo Yancey",
-                            "Isaiah Mckenzie" ~ "Isaiah McKenzie",
-                            "Juju Smith0Schuster"   ~  "JuJu Smith-Schuster",
+                             "Ardarius Stewart"  ~ "ArDarius Stewart",
+                             "Deangelo Yancey"     ~ "DeAngelo Yancey",
+                             "Isaiah Mckenzie" ~ "Isaiah McKenzie",
+                             "Juju Smith0Schuster"   ~  "JuJu Smith-Schuster",
                              .default = player # Keeps everything else exactly as it was
   ))
 
@@ -69,7 +69,7 @@ Columns_2018_WR_Draft <- Draft_2017_Recieving_Summary[,c("player","position","av
 Columns_2018_WR_Draft <- Columns_2018_WR_Draft %>% add_row(player = "Marcell Ateman",position = "WR",avg_depth_of_target = 15.3,drop_rate=5.2,
                                                            drops = 3, receptions = 55, yards = 1053, yards_after_catch = 315, 
                                                            yards_after_catch_per_reception = 5.7,yards_per_reception = 19.1, yprr = 3.42
-                                                           )
+)
 Columns_2018_WR_Draft <- Columns_2018_WR_Draft %>% add_row(player = "Trey Quinn",position = "WR",avg_depth_of_target = 8.6,drop_rate=1.9,
                                                            drops = 2, receptions = 106, yards = 1191, yards_after_catch = 512, 
                                                            yards_after_catch_per_reception = 4.8,yards_per_reception = 11.2, yprr = 2.73
@@ -89,10 +89,10 @@ names_2018 <- WR_Drafted_2018$x
 #Modifying Names to Match
 WR_Drafted_2018 <- WR_Drafted_2018 %>%
   mutate(x = case_match(x,
-                             "D.J. Moore" ~ "DJ Moore",
-                             "DJ Chark" ~ "DJ Chark Jr.",
-                             "Ray-Ray McCloud" ~ "Ray-Ray McCloud III",
-                             .default = x # Keeps everything else exactly as it was
+                        "D.J. Moore" ~ "DJ Moore",
+                        "DJ Chark" ~ "DJ Chark Jr.",
+                        "Ray-Ray McCloud" ~ "Ray-Ray McCloud III",
+                        .default = x # Keeps everything else exactly as it was
   ))
 names_2018 <- WR_Drafted_2018$x
 
@@ -114,8 +114,8 @@ Final_2018_WR <- Filtered_2018_WR_Draft %>%
 
 
 # Saving Final CSV for 2018
- ### write.csv(Final_2018_WR, "C:/Users/qmast/OneDrive - University of Arizona/Documents/Fall 2026/INFO 698 CAPSTONE/INFO_698_Capstone/
-     ### Capstone_Code/Data/Final_Data_By_Year/Final_WR_2018.csv", row.names = FALSE) ## Completed
+### write.csv(Final_2018_WR, "C:/Users/qmast/OneDrive - University of Arizona/Documents/Fall 2026/INFO 698 CAPSTONE/INFO_698_Capstone/
+### Capstone_Code/Data/Final_Data_By_Year/Final_WR_2018.csv", row.names = FALSE) ## Completed
 
 
 ### 2019 - 2026 Draft Class ####
@@ -153,8 +153,8 @@ Draft_19_26_Combined <- bind_rows(Draft_List)
 
 
 Filtered_19_26_Combined <- Draft_19_26_Combined[,c("player","position","avg_depth_of_target","drop_rate","drops","receptions","yards"
-                                                         ,"yards_after_catch","yards_after_catch_per_reception","yards_per_reception"
-                                                         ,"yprr","draft0year")]
+                                                   ,"yards_after_catch","yards_after_catch_per_reception","yards_per_reception"
+                                                   ,"yprr","draft0year")]
 ## Completed
 # write.csv(Filtered_19_26_Combined,"C:/Users/qmast/OneDrive - University of Arizona/Documents/Fall 2026/INFO 698 CAPSTONE/INFO_698_Capstone/Capstone_Code/Data/2019_2026_WR_Class.csv", row.names = FALSE)
 WR_2019_2026_All <- read.csv("Data/2019_2026_WR_Class.csv")
@@ -164,8 +164,8 @@ WR_2019_2026_All[3302, "draft0year"] <- "2021" #Ja"Marr Chase
 WR_2019_2026_All[3477, "draft0year"] <- "2021" # Nico Collins
 
 WR_2019_2026_All <- WR_2019_2026_All %>% add_row(player = "Puka Nacua",position = "WR",avg_depth_of_target = 12,drop_rate=5.9,
-                                                           drops = 3, receptions = 48, yards = 625, yards_after_catch = 356, 
-                                                           yards_after_catch_per_reception = 7.4,yards_per_reception = 13, yprr = 3.53
+                                                 drops = 3, receptions = 48, yards = 625, yards_after_catch = 356, 
+                                                 yards_after_catch_per_reception = 7.4,yards_per_reception = 13, yprr = 3.53
 )
 WR_2019_2026_All[34294, "draft0year"] <- "2023" # Puka Nucau
 
@@ -232,16 +232,16 @@ RBs_Final_CSV <- read.csv("C:/Users/qmast/OneDrive - University of Arizona/Docum
 
 ## Renaming Columns to match the naming systems in use
 RBs_Final_CSV <- RBs_Final_CSV %>% rename(
-    ypa = YPA,
-    rugrg = RUGRD,
-    ycoa = YCO.A,
-    mtf_per_run = MTF..Runs.,
-    plus10 = X10.,
-    elu_rtg = ELU.RTG,
-    y_rr = Y.RR, 
-    fumbles = Fumbles,
-    age_at_draft = Age.at.Draft,
-  )
+  ypa = YPA,
+  rugrg = RUGRD,
+  ycoa = YCO.A,
+  mtf_per_run = MTF..Runs.,
+  plus10 = X10.,
+  elu_rtg = ELU.RTG,
+  y_rr = Y.RR, 
+  fumbles = Fumbles,
+  age_at_draft = Age.at.Draft,
+)
 
 RBs_Final_CSV <- RBs_Final_CSV %>% rename(draft_year = year)
 
@@ -402,7 +402,3 @@ combined_df <- combined_df %>%
 
 ### Resubmit if anything changes above
 write.csv(combined_df, "C:/Users/qmast/OneDrive - University of Arizona/Documents/Fall 2026/INFO 698 CAPSTONE/INFO_698_Capstone/INFO_698_Capstone_NFL_Dashboard/Data/Cleaned_Data/Combined_Data.csv", row.names = FALSE)
-
-
-
-
