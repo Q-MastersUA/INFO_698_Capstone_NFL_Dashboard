@@ -60,7 +60,7 @@ install.packages(c("shiny", "tidyverse", "DT", "plotly"))
 
 2. Open `Capstone_Code.Rproj` in RStudio.
 3. Open `App/Final_Dashboard/Final_app.R` and click **Run App** (or run `shiny::runApp("App/app_template.R")` in the R console).
-    3A. If **Run App** results in an Error highlight the code manuelly from the Loading Libraies Section to the end of code
+    3A. If **Run App** results in an Error highlight the code manuelly from the Loading Libraries Section to the end of code
 
 ---
 
